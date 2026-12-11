@@ -1,4 +1,4 @@
-import { Heart, TrendingUp, Headphones, GraduationCap, Landmark, TestTube, ShoppingCart, Layers, Brain } from "lucide-react";
+import { Heart, TrendingUp, Headphones, GraduationCap, Landmark, TestTube, ShoppingCart, Layers, Brain, Code2, Database, ShoppingBag } from "lucide-react";
 
 export const services = [
   {
@@ -79,6 +79,17 @@ export const services = [
     benefits: ["60% jump in field team productivity", "Real-time store performance visibility", "Optimized trade promotion ROI", "Data-driven retail execution strategies"],
   },
   {
+    slug: "commerce-cloud",
+    title: "Commerce Cloud",
+    icon: ShoppingBag,
+    image: "src/assets/commerce cloud.jpg",
+    short: "Create seamless B2C and B2B shopping experiences that convert.",
+    description: "Salesforce Commerce Cloud helps brands deliver fast, personalized digital storefronts for both consumers and business buyers. We design, build, and launch commerce sites that unify product, order, and customer data to grow online revenue.",
+    longDescription: "PrimeStack builds high-performing digital storefronts on Salesforce Commerce Cloud for retailers, manufacturers, and distributors. For B2C brands, we implement headless and PWA Kit storefronts with AI-driven product recommendations and personalized search powered by Einstein. For B2B and D2C sellers, we configure account-based pricing, bulk and reorder workflows, and self-service buyer portals. Our team connects Commerce Cloud with Order Management, payment gateways, ERP, and inventory systems so every order flows cleanly from cart to fulfillment, and we unify commerce data with Sales, Service, and Marketing Cloud for a true 360-degree view of every shopper.",
+    features: ["B2C Commerce Storefronts", "B2B & D2C Commerce", "Headless & PWA Kit", "Einstein Product Recommendations", "Order Management", "Payment & ERP Integration"],
+    benefits: ["Personalized shopping experiences across every channel", "Faster site performance with headless architecture", "Self-service ordering for B2B buyers", "Unified view of customers, orders, and inventory"],
+  },
+  {
     slug: "omnistudio",
     title: "OmniStudio",
     icon: Layers,
@@ -99,5 +110,27 @@ export const services = [
     longDescription: "PrimeStack is at the forefront of the Agentic AI revolution within the Salesforce ecosystem. We design, build, and deploy autonomous AI agents using Agentforce, Einstein Copilot, and custom LLM integrations that go beyond simple chatbots - these agents can reason through complex business logic, make contextual decisions, and execute multi-step workflows autonomously. From automating customer service escalations to generating personalized sales outreach, our Agentic AI solutions free your teams to focus on high-value strategic work while AI handles the rest.",
     features: ["Agentforce Implementation", "Einstein AI Copilot", "Autonomous Workflow Agents", "Natural Language Automation", "Predictive Analytics", "AI-Powered Decision Making"],
     benefits: ["80% reduction in manual workflow processing", "AI agents that learn and improve over time", "Natural language interfaces for complex operations", "24/7 autonomous business operations"],
+  },
+  {
+    slug: "full-stack-development",
+    title: "Full Stack Development",
+    icon: Code2,
+    image: "src/assets/full-stack development.jpg",
+    short: "Build modern, scalable web applications from front end to back end.",
+    description: "Our Full Stack Development services deliver custom web & mobile applications, portals, and APIs built for performance and scale. We combine modern front-end frameworks, robust back-end services, and cloud infrastructure to build solutions tailored to your business.",
+    longDescription: "PrimeStack's full stack engineers build end-to-end digital products, from the first wireframe to production. On the front end, we craft responsive, accessible interfaces with React, Next.js, and TypeScript. On the back end, we build secure REST and GraphQL APIs with Node.js, Java, and Python, backed by PostgreSQL, MongoDB, and Redis, and integrate them with the third-party services your business relies on. We deploy on AWS, Azure, and Google Cloud with automated CI/CD pipelines, Docker, Kubernetes, and monitoring, so your applications scale reliably from first release to enterprise load.",
+    features: ["Custom Web & Mobile Applications", "Responsive Front-End & Back-End Development", "REST & GraphQL APIs",  "Database Design & Optimization", "Cloud Deployment", "DevOps & CI/CD"],
+    benefits: ["One team owning the stack from UI to database", "Faster time to market with reusable components", "Secure, scalable architecture built for growth", "Seamless integration with third-party systems"],
+  },
+  {
+    slug: "sap-solutions",
+    title: "SAP Solutions",
+    icon: Database,
+    image: "src/assets/SAP.jpg",
+    short: "Streamline enterprise operations with expert SAP implementation and support.",
+    description: "Our SAP services help organizations implement, migrate, and optimize SAP systems that power core business operations. From S/4HANA migrations to custom ABAP development, we deliver solutions that improve efficiency and give you real-time insight across your enterprise.",
+    longDescription: "PrimeStack helps enterprises get the most from their SAP investment. We plan and execute S/4HANA implementations and migrations from legacy ECC systems, configure core modules across finance, supply chain, procurement, and sales, and build custom extensions with ABAP and SAP Business Technology Platform. Our team designs modern Fiori user experiences, connects SAP with the rest of your landscape through SAP Integration Suite and APIs, and delivers analytics with SAP Analytics Cloud. After go-live, we provide ongoing support and optimization to keep your systems running smoothly as your business grows.",
+    features: ["S/4HANA Implementation & Migration", "SAP FI/CO, MM & SD Modules", "ABAP Development", "SAP Fiori UX", "SAP BTP & Integration Suite", "Support & Maintenance"],
+    benefits: ["Real-time visibility across finance and operations", "Smooth migration from legacy ECC to S/4HANA", "Standardized, automated business processes", "Reduced total cost of ownership with ongoing optimization"],
   },
 ];

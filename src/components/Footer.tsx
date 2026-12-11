@@ -17,7 +17,7 @@ export const Footer = () => (
         <div>
           <h4 className="font-display font-semibold mb-4">Services</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            {["Health Cloud", "Sales Cloud", "Service Cloud", "Education Cloud", "Financial Cloud", "QA Automation"].map(s => (
+            {["Health Cloud", "Sales Cloud", "Service Cloud", "Education Cloud", "Financial Cloud", "QA Automation", "Commerce Cloud" ,"Agentic AI", "Full Stack Development"].map(s => (
               <li key={s}><Link to={`/services/${s.toLowerCase().replace(/ /g, "-")}`} className="hover:text-primary transition-colors">{s}</Link></li>
             ))}
           </ul>
