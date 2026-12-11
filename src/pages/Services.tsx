@@ -18,10 +18,10 @@ const Services = () => (
         <AnimatedSection className="max-w-3xl mx-auto text-center mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">Our Services</span>
           <h1 className="font-display text-4xl md:text-5xl font-bold mb-6">
-            Comprehensive <span className="gradient-text">Salesforce Solutions</span>
+            Comprehensive <span className="gradient-text">Software Solutions</span>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            From implementation to optimization, we offer end-to-end Salesforce services across every cloud product.
+            From implementation to optimization, we offer end-to-end software services across every cloud product.
           </p>
         </AnimatedSection>
 

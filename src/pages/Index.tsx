@@ -4,17 +4,39 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle2, Users, Award, Clock, ChevronLeft, ChevronRight, Cloud, Bot, Code, Database, Settings, Headphones } from "lucide-react";
+import {
+  motion,
+  AnimatePresence,
+  useAnimationFrame,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
+import {
+  ArrowRight,
+  Users,
+  Rocket,
+  Star,
+  Globe,
+  ChevronLeft,
+  ChevronRight,
+  Bot,
+  Database,
+  BarChart3,
+  Heart,
+  ShoppingCart,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import { CertificationsCarousel } from "@/components/CertificationsCarousel";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import salesforceLogo from "@/assets/salesforce-logo.svg";
 
 const stats = [
-  { icon: Users, value: "10+", label: "Clients Served" },
-  { icon: Award, value: "5+", label: "Projects Delivered" },
-  { icon: Clock, value: "12+", label: "Years Experience" },
-  { icon: CheckCircle2, value: "99%", label: "Client Satisfaction" },
+  { icon: Users, value: "10+", label: "Years of Experience" },
+  { icon: Rocket, value: "5+", label: "Successful Projects" },
+  { icon: Star, value: "92%", label: "Client Satisfaction" },
+  { icon: Globe, value: "99%", label: "Uptime & Reliability" },
 ];
 
 const serviceImages = import.meta.glob("@/assets/services/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
@@ -25,6 +47,213 @@ const getServiceImage = (slug: string) => {
 };
 
 const heroWords = ["Salesforce Cloud", "Agentic AI", "Digital Transformation"];
+
+
+
+// Salesforce Orbit Banner
+type OrbitProduct = {
+  label: string;
+  icon: LucideIcon;
+  filled?: boolean;
+};
+
+const orbitProducts: OrbitProduct[] = [
+  { label: "Agentforce", icon: Bot },
+  { label: "Service Cloud", icon: Heart, filled: true },
+  { label: "Experience\nCloud", icon: Zap, filled: true },
+  { label: "Commerce\nCloud", icon: ShoppingCart },
+  { label: "Data Cloud", icon: Database },
+  { label: "Marketing\nCloud", icon: Users },
+  { label: "Sales Cloud", icon: BarChart3 },
+];
+
+const ORBIT_WIDE = {
+  rx: 0.31,
+  ry: 0.26,
+  logo: "32%",
+  font: "1.6cqw",
+  aspect: "16 / 9",
+};
+
+const ORBIT_NARROW = {
+  rx: 0.32,
+  ry: 0.31,
+  logo: "44%",
+  font: "2.6cqw",
+  aspect: "4 / 5",
+};
+
+const ORBIT_START_ANGLE = -78;
+const ORBIT_DEPTH_SCALE = 0.05;
+
+const SalesforceOrbit = () => {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const size = useRef({ w: 0, h: 0 });
+  const angle = useRef(ORBIT_START_ANGLE);
+  const dirty = useRef(true);
+  const paused = useRef(false);
+
+  const [wide, setWide] = useState(
+    typeof window === "undefined" ? true : window.innerWidth >= 640
+  );
+
+  const reduceMotion = useReducedMotion();
+  const inView = useInView(stageRef, { margin: "100px" });
+  const geo = wide ? ORBIT_WIDE : ORBIT_NARROW;
+
+  useEffect(() => {
+    const element = stageRef.current;
+    if (!element) return;
+
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      size.current = { w: width, h: height };
+      setWide(width >= 640);
+      dirty.current = true;
+    });
+
+    resizeObserver.observe(element);
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
+    dirty.current = true;
+  }, [wide]);
+
+  useAnimationFrame((_, delta) => {
+    if (!reduceMotion && inView && !paused.current) {
+      angle.current =
+        (angle.current + (360 / 15) * (delta / 1000)) % 360;
+      dirty.current = true;
+    }
+
+    if (!dirty.current) return;
+    dirty.current = false;
+
+    const { w, h } = size.current;
+    const step = 360 / orbitProducts.length;
+
+    cardRefs.current.forEach((card, index) => {
+      if (!card) return;
+
+      const radians =
+        ((angle.current + index * step) * Math.PI) / 180;
+      const x = Math.cos(radians) * w * geo.rx;
+      const y = Math.sin(radians) * h * geo.ry;
+      const scale = 1 + Math.sin(radians) * ORBIT_DEPTH_SCALE;
+
+      card.style.transform =
+        `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
+      card.style.zIndex = String(
+        Math.round(10 + Math.sin(radians) * 5)
+      );
+    });
+  });
+
+  return (
+    <section
+      aria-label="Salesforce clouds we work with"
+      className="relative flex w-full items-center justify-center overflow-visible bg-transparent"
+    >
+      <div
+        ref={stageRef}
+        className="relative mx-auto flex w-full items-center justify-center"
+        style={{
+          aspectRatio: geo.aspect,
+          containerType: "inline-size",
+        }}
+      >
+        {/* Center Salesforce logo and animated glow */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <motion.div
+            aria-hidden
+            className="absolute rounded-full bg-[#00A1E0]/25 blur-[60px]"
+            style={{
+              width: geo.logo,
+              aspectRatio: "1.6",
+            }}
+            animate={
+              reduceMotion
+                ? undefined
+                : {
+                    scale: [1, 1.08, 1],
+                    opacity: [0.7, 1, 0.7],
+                  }
+            }
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+
+          <motion.img
+            src={salesforceLogo}
+            alt="Salesforce"
+            draggable={false}
+            className="relative z-[1] h-auto select-none drop-shadow-[0_12px_40px_rgba(0,161,224,0.45)]"
+            style={{ width: geo.logo }}
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          />
+        </div>
+
+        {/* Orbiting Salesforce product cards */}
+        <ul className="absolute inset-0 m-0 list-none p-0">
+          {orbitProducts.map((product, index) => {
+            const Icon = product.icon;
+
+            return (
+              <li
+                key={product.label}
+                ref={(element) => {
+                  cardRefs.current[index] = element;
+                }}
+                className="absolute left-1/2 top-1/2 will-change-transform"
+                style={{ fontSize: geo.font }}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{
+                    duration: 0.6,
+                    delay: 0.3 + index * 0.08,
+                    ease: "easeOut",
+                  }}
+                  whileHover={{ scale: 1.08 }}
+                  onHoverStart={() => {
+                    paused.current = true;
+                  }}
+                  onHoverEnd={() => {
+                    paused.current = false;
+                  }}
+                  className="flex min-w-[7.4em] cursor-default flex-col items-center justify-center gap-[0.25em] rounded-[0.8em] border border-white/70 px-[0.8em] pb-[0.65em] pt-[0.7em] text-center font-bold leading-[1.1] text-[#0B2A6B] shadow-[0_0.6em_1.6em_rgba(0,10,40,0.35),inset_0_0.15em_0.6em_rgba(255,255,255,0.65)]"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #BDE3FD 0%, #93CFFA 55%, #80C6F8 100%)",
+                  }}
+                >
+                  <Icon
+                    aria-hidden
+                    className="h-[0.8em] w-[0.8em]"
+                    strokeWidth={2}
+                    fill={product.filled ? "currentColor" : "none"}
+                  />
+                  <span className="whitespace-pre-line">
+                    {product.label}
+                  </span>
+                </motion.div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+};
+
 
 const Index = () => {
   const [wordIndex, setWordIndex] = useState(0);
@@ -103,8 +332,9 @@ const Index = () => {
           />
         ))}
 
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl">
+        <div className="container mx-auto px-4 relative z-10 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center gap-10 lg:gap-6">
+            <div className="max-w-3xl">
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -193,64 +423,14 @@ const Index = () => {
                 <Link to="/contact">Get in Touch</Link>
               </Button>
             </motion.div>
-          </div>
+            </div>
 
-          {/* Floating service icons on right side */}
-          <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[400px]">
-            {[
-              { icon: Cloud, label: "Salesforce Cloud" },
-              { icon: Bot, label: "Agentic AI" },
-              { icon: Code, label: "Development" },
-              { icon: Database, label: "Data Cloud" },
-              { icon: Settings, label: "Implementation" },
-              { icon: Headphones, label: "Managed Services" },
-            ].map((item, i) => {
-              const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
-              const radius = 150;
-              const x = Math.cos(angle) * radius + 200;
-              const y = Math.sin(angle) * radius + 200;
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={i}
-                  className="absolute w-14 h-14 rounded-xl border border-primary/15 bg-background/60 backdrop-blur-md flex items-center justify-center shadow-lg group cursor-default"
-                  style={{ left: x - 7, top: y - 7 }}
-                  animate={{
-                    y: [0, -10, 0],
-                    rotate: [0, 5, -5, 0],
-                  }}
-                  transition={{ duration: 4 + i, repeat: Infinity, delay: i * 0.5 }}
-                  whileHover={{ scale: 1.2 }}
-                >
-                  <Icon className="w-5 h-5 text-primary" />
-                  <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 text-[10px] text-muted-foreground whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                    {item.label}
-                  </span>
-                </motion.div>
-              );
-            })}
-            {/* Connecting lines */}
-            <svg className="absolute inset-0 w-full h-full" style={{ filter: "blur(0.5px)" }}>
-              {[...Array(6)].map((_, i) => {
-                const angle1 = (i / 6) * Math.PI * 2;
-                const angle2 = ((i + 1) / 6) * Math.PI * 2;
-                const r = 150;
-                return (
-                  <motion.line
-                    key={i}
-                    x1={Math.cos(angle1) * r + 206}
-                    y1={Math.sin(angle1) * r + 206}
-                    x2={Math.cos(angle2) * r + 206}
-                    y2={Math.sin(angle2) * r + 206}
-                    stroke="hsl(var(--primary) / 0.1)"
-                    strokeWidth="1"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.5, delay: 1.2 + i * 0.2 }}
-                  />
-                );
-              })}
-            </svg>
+            {/* Salesforce Orbit on the right side of the hero */}
+            <div className="relative flex w-full items-center justify-center lg:pl-2">
+              <div className="w-full max-w-[760px]">
+                <SalesforceOrbit />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -275,15 +455,36 @@ const Index = () => {
         ))}
       </section>
 
-      {/* Stats */}
-      <section className="py-16 border-y border-border bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {/* Stats Banner */}
+      <section className="relative overflow-hidden border-y border-slate-200 bg-white py-5 md:py-6 dark:border-blue-400/20 dark:bg-[#061426]">
+        {/* Blue gradient + glow: dark theme only */}
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-blue-950/70 via-[#071a32] to-blue-950/70 dark:block" />
+        <div className="pointer-events-none absolute -top-20 left-1/3 hidden h-40 w-1/3 rounded-full bg-blue-500/10 blur-3xl dark:block" />
+
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6">
             {stats.map((s, i) => (
-              <AnimatedSection key={s.label} delay={i * 0.1} className="text-center">
-                <s.icon className="h-8 w-8 text-primary mx-auto mb-3" />
-                <div className="font-display text-3xl font-bold mb-1">{s.value}</div>
-                <div className="text-sm text-muted-foreground">{s.label}</div>
+              <AnimatedSection
+                key={s.label}
+                delay={i * 0.1}
+                className={`flex items-center justify-center md:justify-start gap-3 md:gap-4 px-3 md:px-6 ${
+                  i !== 0 ? "md:border-l md:border-slate-200 dark:md:border-white/20" : ""
+                }`}
+              >
+                <motion.div
+                  whileHover={{ scale: 1.12, rotate: 4 }}
+                  className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-sky-100 dark:bg-blue-500/10"
+                >
+                  <s.icon className="h-8 w-8 md:h-9 md:w-9 text-sky-600 dark:text-sky-400" />
+                </motion.div>
+                <div className="min-w-0">
+                  <div className="font-display text-2xl md:text-3xl font-bold leading-tight text-slate-900 dark:text-white">
+                    {s.value}
+                  </div>
+                  <div className="text-[11px] md:text-xs leading-snug text-slate-600 dark:text-slate-300">
+                    {s.label}
+                  </div>
+                </div>
               </AnimatedSection>
             ))}
           </div>
@@ -297,8 +498,8 @@ const Index = () => {
       <section className="py-24">
         <div className="container mx-auto px-4">
           <AnimatedSection className="text-center mb-16">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">Our Salesforce Services</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">End-to-end Salesforce solutions tailored to your industry and business needs.</p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">Our Services</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">End-to-end  solutions tailored to your industry and business needs.</p>
           </AnimatedSection>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s, i) => (
@@ -431,4 +632,3 @@ const Index = () => {
 };
 
 export default Index;
-
